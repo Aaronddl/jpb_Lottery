@@ -96,6 +96,40 @@ body{
 .mute-btn .ic-off{display:none}
 .mute-btn.muted .ic-on{display:none}
 .mute-btn.muted .ic-off{display:block}
+.dev-toggle{
+  padding:9px 13px;border-radius:999px;
+  font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:#ffc089;cursor:pointer;
+  border:1px solid rgba(255,122,26,.42);
+  background:linear-gradient(180deg, rgba(255,122,26,.2), rgba(255,122,26,.05));
+  box-shadow:0 0 22px -8px rgba(255,110,26,.7);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.dev-toggle:active{transform:scale(.94)}
+.dev-panel{
+  position:absolute;z-index:89;top:calc(62px + env(safe-area-inset-top,0px));right:14px;
+  width:min(320px,calc(100% - 28px));max-height:calc(100% - 90px);overflow:auto;
+  padding:15px;border:1px solid rgba(255,122,26,.42);border-radius:14px;
+  background:rgba(15,9,5,.96);box-shadow:0 12px 36px rgba(0,0,0,.65),0 0 24px -8px rgba(255,110,26,.65);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.dev-panel[hidden]{display:none}
+.dev-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dev-panel-title{color:#ffc089;font-size:13px;font-weight:800;letter-spacing:.08em}
+.dev-close{
+  border:0;background:transparent;color:rgba(255,220,190,.7);font:inherit;font-size:20px;
+  line-height:1;cursor:pointer;padding:2px 5px;
+}
+.dev-field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.dev-field label,.dev-check{color:#f0d7c2;font-size:11px}
+.dev-field select,.dev-field input{
+  width:100%;min-height:36px;padding:7px 9px;border-radius:8px;
+  border:1px solid rgba(255,122,26,.32);background:#100a06;color:#fff0e3;
+  font:inherit;font-size:12px;
+}
+.dev-check{display:flex;align-items:center;gap:8px;margin-top:13px}
+.dev-check input{accent-color:#ff7a1a}
+.dev-note{margin-top:11px;color:rgba(255,220,190,.55);font-size:10px;line-height:1.5}
 
 /* ============ 全屏特效层 ============ */
 #fxLayer{
@@ -181,19 +215,27 @@ body{
   text-shadow:0 0 14px var(--pool-accent);
 }
 .featured-roster{
-  width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+  width:100%;max-height:48vh;display:flex;flex-direction:column;gap:7px;
+  overflow-x:hidden;overflow-y:auto;padding:2px 4px 2px 2px;
+  overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--pool-accent) transparent;
 }
+.featured-roster::-webkit-scrollbar{width:4px}
+.featured-roster::-webkit-scrollbar-thumb{border-radius:4px;background:var(--pool-accent)}
 .featured-card{
-  min-width:0;min-height:90px;padding:10px 5px;border-radius:12px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  min-width:0;min-height:42px;padding:7px 12px;border-radius:10px;
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;
   border:1px solid color-mix(in srgb,var(--pool-accent) 48%,transparent);
   background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(0,0,0,.4));
   box-shadow:0 0 20px -10px var(--pool-accent),inset 0 0 18px -12px var(--pool-accent);
 }
-.featured-sigil{font-size:28px;line-height:1;text-shadow:0 0 16px var(--pool-accent)}
+.featured-sigil{
+  width:28px;flex:0 0 28px;text-align:center;
+  font-size:21px;line-height:1;text-shadow:0 0 16px var(--pool-accent);
+}
 .featured-name{
-  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  color:#f5ece4;font-size:11px;font-weight:700;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:#f5ece4;font-size:12px;font-weight:700;
 }
 .pool-nav{
   position:absolute;z-index:40;left:10px;right:10px;bottom:calc(7px + env(safe-area-inset-bottom,0px));
@@ -973,10 +1015,10 @@ body{
   .brand-sub{font-size:7px}
   .top-rates .pool-chip{font-size:8px;padding:3px 5px}
   .roster-wrap{max-width:100%;gap:8px}
-  .featured-roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .featured-card{min-height:68px;padding:6px 4px;gap:4px}
-  .featured-sigil{font-size:22px}
-  .featured-name{font-size:9px}
+  .featured-roster{max-height:46vh;gap:5px}
+  .featured-card{min-height:32px;padding:4px 8px;gap:8px}
+  .featured-sigil{width:22px;flex-basis:22px;font-size:17px}
+  .featured-name{font-size:10px}
   #leverBar{z-index:30}
   .title-sub{
     font-size:9px;letter-spacing:.35em;text-indent:.35em;margin-bottom:8px;
@@ -1243,8 +1285,30 @@ body{
         <path d="M3 9v6h4l5 5V4L7 9H3zm13.59 3l2.7-2.7-1.41-1.41-2.7 2.7-2.7-2.7-1.41 1.41 2.7 2.7-2.7 2.7 1.41 1.41 2.7-2.7 2.7 2.7 1.41-1.41-2.7-2.7z"/>
       </svg>
     </button>
+    <button class="dev-toggle" id="devToggle" type="button" aria-expanded="false" aria-controls="devPanel">开发</button>
     <button class="skip-btn hidden" id="skipBtn">全部显示</button>
   </div>
+  <aside class="dev-panel" id="devPanel" aria-label="开发人员菜单" hidden>
+    <div class="dev-panel-head">
+      <div class="dev-panel-title">开发人员菜单</div>
+      <button class="dev-close" id="devClose" type="button" aria-label="关闭开发人员菜单">×</button>
+    </div>
+    <div class="dev-field">
+      <label for="devCardSelect">本次必出卡牌</label>
+      <select id="devCardSelect">
+        <option value="">不指定</option>
+      </select>
+    </div>
+    <label class="dev-check">
+      <input id="devCountEnabled" type="checkbox">
+      启用自定义连抽次数
+    </label>
+    <div class="dev-field">
+      <label for="devCountInput">连抽次数（1–100）</label>
+      <input id="devCountInput" type="number" min="1" max="100" step="1" value="10" disabled>
+    </div>
+    <div class="dev-note">设置会应用于之后每次抽卡；必出卡牌会随机出现在本次结果中。</div>
+  </aside>
 
   <!-- ========== 待机 ========== -->
   <section class="screen" id="screenIdle">
@@ -1259,7 +1323,8 @@ body{
   <nav class="pool-nav" id="poolNav" aria-label="选择卡池">
     <button class="pool-nav-btn active" type="button" data-pool="featured" aria-pressed="true">核心卡池-极品事物</button>
     <button class="pool-nav-btn" type="button" data-pool="permanent" aria-pressed="false">特别卡池-极品事件</button>
-    <button class="pool-nav-btn" type="button" data-pool="classic" aria-pressed="false">经典回归-8班抽课文</button>
+    <button class="pool-nav-btn" type="button" data-pool="classic" aria-pressed="false">原初卡池-经典回归</button>
+    <button class="pool-nav-btn" type="button" data-pool="sayings" aria-pressed="false">唐话卡池-谁能绷住？</button>
   </nav>
 
   <!-- ========== 逐张展示 ========== -->
@@ -1779,7 +1844,7 @@ const RARITY = {
 const POOLS = {
   featured:{
     name:'核心卡池-极品事物',
-    color:'#ff7a1a',
+    color:'orange',
     cards:{
       4:[
         {name:'苍蝇', sigil:'🪰', tag:'人物'},
@@ -1800,7 +1865,7 @@ const POOLS = {
       6:[
         {name:'极品帮', sigil:'۩', tag:'组织'},
         {name:'YuHao', sigil:'Yu', tag:'人物'},
-        {name:'阳光Alg哥', sigil:'🌞', tag:'人物'},
+        {name:'杰哥YuHao', sigil:'杰', tag:'异格'},
         {name:'333', sigil:'3', tag:'人物'},
         {name:'C可烦', sigil:'😡', tag:'唐话'},
         {name:'去操场跑一圈再回家', sigil:'🏃‍♀️', tag:'唐话'},
@@ -1811,7 +1876,7 @@ const POOLS = {
   },
   permanent:{
     name:'特别卡池-极品事件',
-    color:'#45b9ff',
+    color:'blue',
     cards:{
       4:[
         {name:'嘴中放屁', sigil:'🫧', tag:'事件'},
@@ -1829,38 +1894,69 @@ const POOLS = {
         {name:'论阳光菇和向日葵', sigil:'🌻', tag:'事件'}
       ],
       6:[
-        {name:'阳光Alg', sigil:'🌞', tag:'事件'},
         {name:'“香肠”事件', sigil:'🌭', tag:'事件'},
         {name:'333WomanWC', sigil:'🚾', tag:'事件'},
         {name:'威胁YYH破绷', sigil:'☼', tag:'事件'},
         {name:'***第二次事变', sigil:'🌽', tag:'事件'},
         {name:'口哥窜稀', sigil:'💩', tag:'事件'},
-        {name:'ZZL极品行为模仿秀', sigil:'🎭', tag:'事件'},
-        {name:'李柏航直播', sigil:'🎥', tag:'事件'}
+        {name:'ZZL极品行为模仿秀', sigil:'🎭', tag:'事件'}
       ]
     }
   },
   classic:{
-    name:'经典回归-8班抽课文',
-    color:'#35c96f',
+    name:'原初卡池-经典回归',
+    color:'green',
     cards:{
       4:[
         {name:'太阳', sigil:'☀️', tag:'人物'},
         {name:'狗', sigil:'🐶', tag:'人物'},
+        {name:'乐邦占士', sigil:'🏀', tag:'人物'},
         {name:'月亮', sigil:'🌙', tag:'人物'}
       ],
       5:[
         {name:'丁军华', sigil:'👩‍🏫', tag:'人物'},
         {name:'周智立', sigil:'立', tag:'人物'},
+        {name:'贝塔', sigil:'β', tag:'人物'},
         {name:'苍蝇', sigil:'🪰', tag:'人物'}
       ],
       6:[
-        {name:'骥骥', sigil:'🐔', tag:'事件'},
-        {name:'***', sigil:'🌽', tag:'事件'},
-        {name:'口哥', sigil:'口', tag:'事件'},
-        {name:'赵子熙', sigil:'👓', tag:'人物'},
+        {name:'骥骥', sigil:'🐔', tag:'人物'},
+        {name:'***', sigil:'🌽', tag:'人物'},
+        {name:'口哥', sigil:'口', tag:'人物'},
+        {name:'赵子希', sigil:'👓', tag:'人物'},
         {name:'过期榨菜哥', sigil:'🥫', tag:'人物'},
-        {name:'李柏航', sigil:'🧒', tag:'事件'}
+        {name:'李柏航', sigil:'🧒', tag:'人物'}
+      ]
+    }
+  },
+  sayings:{
+    name:'唐话卡池-谁能绷住？',
+    color:'yellow',
+    cards:{
+      4:[
+        {name:'我脑子里有进度条', sigil:'━', tag:'DHYY'},
+        {name:'敲磊哥', sigil:'🧍‍♂️', tag:'LBY'},
+        {name:'我跟你商量个事啊', sigil:'🗒', tag:'LBY'},
+        {name:'我心爱的钻石币', sigil:'💎', tag:'ZZL'},
+        {name:'酸红碱蓝', sigil:'🧪', tag:'ZZL'}
+      ],
+      5:[
+        {name:'游戏打得太捞了', sigil:'🎮', tag:'ZZL'},
+        {name:'我要去操场跑一圈再回家', sigil:'🏃‍♀️', tag:'WYC'},
+        {name:'找到平衡点了', sigil:'🛹', tag:'YYH'},
+        {name:'面包去哪里了', sigil:'🍞', tag:'ZZL'},
+        {name:'宋蛋在哪里', sigil:'👩‍🏫', tag:'ZZL'},
+        {name:'酸红碱蓝', sigil:'🧪', tag:'ZZL'}
+      ],
+      6:[
+        {name:'我不来但可以打', sigil:'🏸', tag:'WYC'},
+        {name:'我的眼睛好放松哦，哇哦', sigil:'👀', tag:'ZZL'},
+        {name:'我不耍，哦不对我要耍', sigil:'🎮', tag:'YYH'},
+        {name:'我要去小卖部买点吃食', sigil:'🏪', tag:'HYB'},
+        {name:'你这个十八码的', sigil:'🔞', tag:'HYB'},
+        {name:'I am Spider-Man', sigil:'🕷', tag:'ZZL'},
+        {name:'抓我timing你个扎啤', sigil:'🍺', tag:'YYH'},
+        {name:'C可烦', sigil:'😡', tag:'WYC'}
       ]
     }
   }
@@ -1902,12 +1998,20 @@ function rollRarity(){
   return 4;
 }
 
-function rollN(n){
+function rollN(n, guaranteedCard = null){
   const out = [];
   for (let i=0;i<n;i++){
     const stars = rollRarity();
     const base = pick(POOLS[selectedPool].cards[stars]);
     out.push({...base, stars, color:RARITY[stars].color});
+  }
+  if (guaranteedCard){
+    const index = Math.floor(Math.random() * out.length);
+    out[index] = {
+      ...guaranteedCard,
+      stars:guaranteedCard.stars,
+      color:RARITY[guaranteedCard.stars].color
+    };
   }
   return out;
 }
@@ -1937,6 +2041,12 @@ const sumGrid    = $('sumGrid');
 const sumHead    = $('sumHead');
 const skipBtn    = $('skipBtn');
 const muteBtn    = $('muteBtn');
+const devToggle  = $('devToggle');
+const devPanel   = $('devPanel');
+const devClose   = $('devClose');
+const devCardSelect = $('devCardSelect');
+const devCountEnabled = $('devCountEnabled');
+const devCountInput = $('devCountInput');
 const pullModeRow= $('pullModeRow');
 const modeBtns   = pullModeRow.querySelectorAll('.mode-btn');
 const screenReveal = $('screenReveal');
@@ -1953,17 +2063,21 @@ const SCREENS = {idle:'screenIdle', reveal:'screenReveal', summary:'screenSummar
 function updateTopActions(k){
   if (k === 'idle'){
     muteBtn.style.display = '';
+    devToggle.style.display = '';
     skipBtn.classList.add('hidden');
   } else if (k === 'reveal'){
     muteBtn.style.display = 'none';
+    devToggle.style.display = 'none';
     skipBtn.classList.remove('hidden');
   } else {
     muteBtn.style.display = 'none';
+    devToggle.style.display = 'none';
     skipBtn.classList.add('hidden');
   }
 }
 
 function setScreen(k){
+  if (k !== 'idle') closeDevMenu();
   Object.values(SCREENS).forEach(id => $(id).classList.remove('active'));
   $(SCREENS[k]).classList.add('active');
   poolNav.classList.toggle('hidden', k !== 'idle');
@@ -1999,6 +2113,7 @@ function selectPool(id){
     btn.setAttribute('aria-pressed', String(active));
   });
   renderFeaturedRoster();
+  renderDevCardOptions();
   AudioEngine.playClick();
 }
 
@@ -2025,7 +2140,59 @@ let pullToken = 0;
 let revealToken = 0;
 let legendTimers = [];
 let pullCount = 10;
+let devGuaranteedCard = null;
 let isVert = false; // 横屏竖向拉杆
+
+function renderDevCardOptions(){
+  devCardSelect.innerHTML = '';
+  devGuaranteedCard = null;
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = '不指定';
+  devCardSelect.appendChild(placeholder);
+
+  [4,5,6].forEach(stars => {
+    POOLS[selectedPool].cards[stars].forEach((card, index) => {
+      const option = document.createElement('option');
+      option.value = `${stars}:${index}`;
+      option.textContent = `${'★'.repeat(stars)} ${card.name}`;
+      devCardSelect.appendChild(option);
+    });
+  });
+  devCardSelect.value = '';
+}
+
+function updateDevGuaranteedCard(){
+  const match = /^([456]):(\d+)$/.exec(devCardSelect.value);
+  if (!match){
+    devGuaranteedCard = null;
+    return;
+  }
+  const stars = Number(match[1]);
+  const index = Number(match[2]);
+  const card = POOLS[selectedPool].cards[stars][index];
+  devGuaranteedCard = card ? {...card, stars} : null;
+}
+
+function getRequestedPullCount(){
+  const count = devCountEnabled.checked ? Number(devCountInput.value) : pullCount;
+  return Number.isInteger(count) && count >= 1 && count <= 100 ? count : null;
+}
+
+function closeDevMenu(){
+  devPanel.hidden = true;
+  devToggle.setAttribute('aria-expanded', 'false');
+}
+
+devToggle.addEventListener('click', () => {
+  devPanel.hidden = !devPanel.hidden;
+  devToggle.setAttribute('aria-expanded', String(!devPanel.hidden));
+});
+devClose.addEventListener('click', closeDevMenu);
+devCardSelect.addEventListener('change', updateDevGuaranteedCard);
+devCountEnabled.addEventListener('change', () => {
+  devCountInput.disabled = !devCountEnabled.checked;
+});
 
 /* ================= 布局方向检测 ================= */
 function checkLayout(){
@@ -2395,9 +2562,18 @@ function startPull(){
     return;
   }
 
+  const requestedCount = getRequestedPullCount();
+  if (requestedCount === null){
+    pos = 0;
+    render();
+    leverHint.textContent = '自定义连抽次数需为 1 到 100 的整数';
+    leverHint.style.color = '#ff7a1a';
+    return;
+  }
+
   locked = true;
   pullModeRow.classList.add('disabled');
-  results = rollN(pullCount);
+  results = rollN(requestedCount, devGuaranteedCard);
 
   const best = results.reduce((a,b) => (b.stars > a.stars ? b : a), results[0]);
   const gc = best.color;
@@ -2569,7 +2745,7 @@ screenReveal.addEventListener('click', () => {
 /* ================= 总览 ================= */
 function showSummary(){
   setScreen('summary');
-  sumHead.textContent = results.length === 1 ? '一抽结果' : '十连结果';
+  sumHead.textContent = results.length === 1 ? '一抽结果' : `${results.length}连结果`;
   sumGrid.innerHTML = '';
   results.forEach((card, i) => {
     const el = document.createElement('div');
@@ -2606,7 +2782,13 @@ function skipToSummary(){
   AudioEngine.stopAll();
 
   if (results.length === 0){
-    results = rollN(pullCount);
+    const requestedCount = getRequestedPullCount();
+    if (requestedCount === null){
+      leverHint.textContent = '自定义连抽次数需为 1 到 100 的整数';
+      leverHint.style.color = '#ff7a1a';
+      return;
+    }
+    results = rollN(requestedCount, devGuaranteedCard);
   }
 
   locked = true;
@@ -2704,6 +2886,7 @@ window.addEventListener('orientationchange', () => {
 
 window.addEventListener('load', () => {
   renderFeaturedRoster();
+  renderDevCardOptions();
   checkLayout();
   measure();
   updateLeverHintIdle();
@@ -2713,6 +2896,7 @@ window.addEventListener('load', () => {
 
 spawnEmbers();
 renderFeaturedRoster();
+renderDevCardOptions();
 checkLayout();
 measure();
 updateLeverHintIdle();

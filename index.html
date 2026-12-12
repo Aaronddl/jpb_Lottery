@@ -96,6 +96,40 @@ body{
 .mute-btn .ic-off{display:none}
 .mute-btn.muted .ic-on{display:none}
 .mute-btn.muted .ic-off{display:block}
+.dev-toggle{
+  padding:9px 13px;border-radius:999px;
+  font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:#ffc089;cursor:pointer;
+  border:1px solid rgba(255,122,26,.42);
+  background:linear-gradient(180deg, rgba(255,122,26,.2), rgba(255,122,26,.05));
+  box-shadow:0 0 22px -8px rgba(255,110,26,.7);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.dev-toggle:active{transform:scale(.94)}
+.dev-panel{
+  position:absolute;z-index:89;top:calc(62px + env(safe-area-inset-top,0px));right:14px;
+  width:min(320px,calc(100% - 28px));max-height:calc(100% - 90px);overflow:auto;
+  padding:15px;border:1px solid rgba(255,122,26,.42);border-radius:14px;
+  background:rgba(15,9,5,.96);box-shadow:0 12px 36px rgba(0,0,0,.65),0 0 24px -8px rgba(255,110,26,.65);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.dev-panel[hidden]{display:none}
+.dev-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dev-panel-title{color:#ffc089;font-size:13px;font-weight:800;letter-spacing:.08em}
+.dev-close{
+  border:0;background:transparent;color:rgba(255,220,190,.7);font:inherit;font-size:20px;
+  line-height:1;cursor:pointer;padding:2px 5px;
+}
+.dev-field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.dev-field label,.dev-check{color:#f0d7c2;font-size:11px}
+.dev-field select,.dev-field input{
+  width:100%;min-height:36px;padding:7px 9px;border-radius:8px;
+  border:1px solid rgba(255,122,26,.32);background:#100a06;color:#fff0e3;
+  font:inherit;font-size:12px;
+}
+.dev-check{display:flex;align-items:center;gap:8px;margin-top:13px}
+.dev-check input{accent-color:#ff7a1a}
+.dev-note{margin-top:11px;color:rgba(255,220,190,.55);font-size:10px;line-height:1.5}
 
 /* ============ 全屏特效层 ============ */
 #fxLayer{
@@ -1251,8 +1285,30 @@ body{
         <path d="M3 9v6h4l5 5V4L7 9H3zm13.59 3l2.7-2.7-1.41-1.41-2.7 2.7-2.7-2.7-1.41 1.41 2.7 2.7-2.7 2.7 1.41 1.41 2.7-2.7 2.7 2.7 1.41-1.41-2.7-2.7z"/>
       </svg>
     </button>
+    <button class="dev-toggle" id="devToggle" type="button" aria-expanded="false" aria-controls="devPanel">开发</button>
     <button class="skip-btn hidden" id="skipBtn">全部显示</button>
   </div>
+  <aside class="dev-panel" id="devPanel" aria-label="开发人员菜单" hidden>
+    <div class="dev-panel-head">
+      <div class="dev-panel-title">开发人员菜单</div>
+      <button class="dev-close" id="devClose" type="button" aria-label="关闭开发人员菜单">×</button>
+    </div>
+    <div class="dev-field">
+      <label for="devCardSelect">本次必出卡牌</label>
+      <select id="devCardSelect">
+        <option value="">不指定</option>
+      </select>
+    </div>
+    <label class="dev-check">
+      <input id="devCountEnabled" type="checkbox">
+      启用自定义连抽次数
+    </label>
+    <div class="dev-field">
+      <label for="devCountInput">连抽次数（1–100）</label>
+      <input id="devCountInput" type="number" min="1" max="100" step="1" value="10" disabled>
+    </div>
+    <div class="dev-note">设置会应用于之后每次抽卡；必出卡牌会随机出现在本次结果中。</div>
+  </aside>
 
   <!-- ========== 待机 ========== -->
   <section class="screen" id="screenIdle">
@@ -1809,6 +1865,7 @@ const POOLS = {
       6:[
         {name:'极品帮', sigil:'۩', tag:'组织'},
         {name:'YuHao', sigil:'Yu', tag:'人物'},
+        {name:'杰哥YuHao', sigil:'杰', tag:'异格'},
         {name:'333', sigil:'3', tag:'人物'},
         {name:'C可烦', sigil:'😡', tag:'唐话'},
         {name:'去操场跑一圈再回家', sigil:'🏃‍♀️', tag:'唐话'},
@@ -1941,12 +1998,20 @@ function rollRarity(){
   return 4;
 }
 
-function rollN(n){
+function rollN(n, guaranteedCard = null){
   const out = [];
   for (let i=0;i<n;i++){
     const stars = rollRarity();
     const base = pick(POOLS[selectedPool].cards[stars]);
     out.push({...base, stars, color:RARITY[stars].color});
+  }
+  if (guaranteedCard){
+    const index = Math.floor(Math.random() * out.length);
+    out[index] = {
+      ...guaranteedCard,
+      stars:guaranteedCard.stars,
+      color:RARITY[guaranteedCard.stars].color
+    };
   }
   return out;
 }
@@ -1976,6 +2041,12 @@ const sumGrid    = $('sumGrid');
 const sumHead    = $('sumHead');
 const skipBtn    = $('skipBtn');
 const muteBtn    = $('muteBtn');
+const devToggle  = $('devToggle');
+const devPanel   = $('devPanel');
+const devClose   = $('devClose');
+const devCardSelect = $('devCardSelect');
+const devCountEnabled = $('devCountEnabled');
+const devCountInput = $('devCountInput');
 const pullModeRow= $('pullModeRow');
 const modeBtns   = pullModeRow.querySelectorAll('.mode-btn');
 const screenReveal = $('screenReveal');
@@ -1992,17 +2063,21 @@ const SCREENS = {idle:'screenIdle', reveal:'screenReveal', summary:'screenSummar
 function updateTopActions(k){
   if (k === 'idle'){
     muteBtn.style.display = '';
+    devToggle.style.display = '';
     skipBtn.classList.add('hidden');
   } else if (k === 'reveal'){
     muteBtn.style.display = 'none';
+    devToggle.style.display = 'none';
     skipBtn.classList.remove('hidden');
   } else {
     muteBtn.style.display = 'none';
+    devToggle.style.display = 'none';
     skipBtn.classList.add('hidden');
   }
 }
 
 function setScreen(k){
+  if (k !== 'idle') closeDevMenu();
   Object.values(SCREENS).forEach(id => $(id).classList.remove('active'));
   $(SCREENS[k]).classList.add('active');
   poolNav.classList.toggle('hidden', k !== 'idle');
@@ -2038,6 +2113,7 @@ function selectPool(id){
     btn.setAttribute('aria-pressed', String(active));
   });
   renderFeaturedRoster();
+  renderDevCardOptions();
   AudioEngine.playClick();
 }
 
@@ -2064,7 +2140,59 @@ let pullToken = 0;
 let revealToken = 0;
 let legendTimers = [];
 let pullCount = 10;
+let devGuaranteedCard = null;
 let isVert = false; // 横屏竖向拉杆
+
+function renderDevCardOptions(){
+  devCardSelect.innerHTML = '';
+  devGuaranteedCard = null;
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = '不指定';
+  devCardSelect.appendChild(placeholder);
+
+  [4,5,6].forEach(stars => {
+    POOLS[selectedPool].cards[stars].forEach((card, index) => {
+      const option = document.createElement('option');
+      option.value = `${stars}:${index}`;
+      option.textContent = `${'★'.repeat(stars)} ${card.name}`;
+      devCardSelect.appendChild(option);
+    });
+  });
+  devCardSelect.value = '';
+}
+
+function updateDevGuaranteedCard(){
+  const match = /^([456]):(\d+)$/.exec(devCardSelect.value);
+  if (!match){
+    devGuaranteedCard = null;
+    return;
+  }
+  const stars = Number(match[1]);
+  const index = Number(match[2]);
+  const card = POOLS[selectedPool].cards[stars][index];
+  devGuaranteedCard = card ? {...card, stars} : null;
+}
+
+function getRequestedPullCount(){
+  const count = devCountEnabled.checked ? Number(devCountInput.value) : pullCount;
+  return Number.isInteger(count) && count >= 1 && count <= 100 ? count : null;
+}
+
+function closeDevMenu(){
+  devPanel.hidden = true;
+  devToggle.setAttribute('aria-expanded', 'false');
+}
+
+devToggle.addEventListener('click', () => {
+  devPanel.hidden = !devPanel.hidden;
+  devToggle.setAttribute('aria-expanded', String(!devPanel.hidden));
+});
+devClose.addEventListener('click', closeDevMenu);
+devCardSelect.addEventListener('change', updateDevGuaranteedCard);
+devCountEnabled.addEventListener('change', () => {
+  devCountInput.disabled = !devCountEnabled.checked;
+});
 
 /* ================= 布局方向检测 ================= */
 function checkLayout(){
@@ -2434,9 +2562,18 @@ function startPull(){
     return;
   }
 
+  const requestedCount = getRequestedPullCount();
+  if (requestedCount === null){
+    pos = 0;
+    render();
+    leverHint.textContent = '自定义连抽次数需为 1 到 100 的整数';
+    leverHint.style.color = '#ff7a1a';
+    return;
+  }
+
   locked = true;
   pullModeRow.classList.add('disabled');
-  results = rollN(pullCount);
+  results = rollN(requestedCount, devGuaranteedCard);
 
   const best = results.reduce((a,b) => (b.stars > a.stars ? b : a), results[0]);
   const gc = best.color;
@@ -2608,7 +2745,7 @@ screenReveal.addEventListener('click', () => {
 /* ================= 总览 ================= */
 function showSummary(){
   setScreen('summary');
-  sumHead.textContent = results.length === 1 ? '一抽结果' : '十连结果';
+  sumHead.textContent = results.length === 1 ? '一抽结果' : `${results.length}连结果`;
   sumGrid.innerHTML = '';
   results.forEach((card, i) => {
     const el = document.createElement('div');
@@ -2645,7 +2782,13 @@ function skipToSummary(){
   AudioEngine.stopAll();
 
   if (results.length === 0){
-    results = rollN(pullCount);
+    const requestedCount = getRequestedPullCount();
+    if (requestedCount === null){
+      leverHint.textContent = '自定义连抽次数需为 1 到 100 的整数';
+      leverHint.style.color = '#ff7a1a';
+      return;
+    }
+    results = rollN(requestedCount, devGuaranteedCard);
   }
 
   locked = true;
@@ -2743,6 +2886,7 @@ window.addEventListener('orientationchange', () => {
 
 window.addEventListener('load', () => {
   renderFeaturedRoster();
+  renderDevCardOptions();
   checkLayout();
   measure();
   updateLeverHintIdle();
@@ -2752,6 +2896,7 @@ window.addEventListener('load', () => {
 
 spawnEmbers();
 renderFeaturedRoster();
+renderDevCardOptions();
 checkLayout();
 measure();
 updateLeverHintIdle();
