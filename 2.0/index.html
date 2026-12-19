@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0807">
+  <title>烬火契约 · 暗黑抽卡</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd08a'/%3E%3Cstop offset='.5' stop-color='%23ff7b36'/%3E%3Cstop offset='1' stop-color='%23c62f1a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='40' height='40' rx='9' fill='%230c0908'/%3E%3Cpath d='M20 4 35 17 30 35 10 35 5 17Z' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M20 9c5 6 8 10 8 15a8 8 0 0 1-16 0c0-4 3-7 4-11 2 2 3 4 3 6 2-2 2-7 1-10Z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe0a8"/>
+        <stop offset="0.45" stop-color="#ff8a3c"/>
+        <stop offset="1" stop-color="#d5361c"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-brand" viewBox="0 0 40 40">
+      <path d="M20 2.8 36.2 16.6 30.3 36.4 9.7 36.4 3.8 16.6Z" fill="none" stroke="url(#brand-grad)" stroke-width="1.5"/>
+      <path d="M20 8.2c5 6.2 8.2 10 8.2 15.2a8.2 8.2 0 0 1-16.4 0c0-4.1 2.9-7.2 4.2-11.1 1.9 2 3 4.1 3.1 6.2 2-2.1 2.3-6.8.9-10.3Z" fill="url(#brand-grad)"/>
+      <path d="M20 22.5c2.4 2.8 3.6 4.6 3.6 6.5a3.6 3.6 0 0 1-7.2 0c0-1.9 1.3-3.7 3.6-6.5Z" fill="#1a0d08" opacity=".55"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 1.8c.6 5.9 3.8 8.9 10.2 10.2-6.4 1.3-9.6 4.3-10.2 10.2C11.4 16.3 8.2 13.3 1.8 12 8.2 10.7 11.4 7.7 12 1.8Z" fill="currentColor"/>
+      <path d="M19.4 16.2c.2 2.2 1.4 3.3 3.8 3.8-2.4.5-3.6 1.6-3.8 3.8-.2-2.2-1.4-3.3-3.8-3.8 2.4-.5 3.6-1.6 3.8-3.8Z" fill="currentColor" opacity=".65"/>
+    </symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24">
+      <path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h2M10 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="8" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevrons" viewBox="0 0 24 24">
+      <path d="m6 6 6 6-6 6M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24">
+      <rect x="7" y="3.5" width="10" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12 7v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24">
+      <path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 7.2 16.8 12 12 16.8 7.2 12Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand" aria-label="烬火契约">
+        <span class="brand-mark"><svg><use href="#i-brand"/></svg></span>
+        <span class="brand-copy">
+          <span class="brand-name">烬火契约</span>
+          <span class="brand-en">EMBERFALL CONTRACT</span>
+        </span>
+      </div>
+      <div class="topbar-note" aria-hidden="true">
+        <span class="note-dot"></span>
+        <span>命运契约召唤</span>
+        <i></i>
+        <span>四池同启</span>
+      </div>
+      <button class="dev-btn" id="devBtn" type="button" aria-label="开发人员菜单" aria-haspopup="dialog" aria-controls="devModal">
+        <svg><use href="#i-sliders"/></svg>
+        <span class="dev-btn-label">开发人员菜单</span>
+        <span class="dev-btn-tag">DEV</span>
+      </button>
+    </header>
+
+    <main class="main" id="main">
+      <section class="hero-panel" id="heroPanel" aria-labelledby="heroTitle">
+        <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+        <div class="hero-figure" aria-hidden="true">
+          <img id="heroFigure" src="assets/cards/astraea.webp" alt="">
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-embers" id="heroEmbers" aria-hidden="true"></div>
+        <div class="hero-sigil" id="heroSigil" aria-hidden="true">01</div>
+
+        <div class="hero-content" id="heroContent">
+          <div class="hero-kicker">
+            <span class="kicker-line"></span>
+            <span id="heroEpisode">EPISODE 01 · 限定契约卡池</span>
+          </div>
+          <p class="hero-en" id="heroEn">EMBER THRONE</p>
+          <h1 class="hero-title" id="heroTitle">余烬王座</h1>
+          <p class="hero-tagline" id="heroTagline">王座已冷，余火仍在等它的主人。</p>
+          <p class="hero-desc" id="heroDesc">黑曜石王庭沉入灰烬，不灭的火焰仍记得昔日的誓言。三位六星契约者在此回应召唤。</p>
+          <div class="hero-rates" aria-label="基础概率">
+            <span class="rates-title">基础概率</span>
+            <span class="rate-chip r6"><i></i>六星 <b>2.4%</b></span>
+            <span class="rate-chip r5"><i></i>五星 <b>10%</b></span>
+            <span class="rate-chip r4"><i></i>四星 <b>87.6%</b></span>
+          </div>
+        </div>
+
+        <div class="hero-featured">
+          <span class="featured-kicker">本期主推 · PICK UP</span>
+          <strong class="featured-name" id="heroFeaturedName">烬羽·阿斯特莱雅</strong>
+          <span class="featured-title" id="heroFeaturedTitle">焚天不死鸟 · 词条「涅槃」</span>
+        </div>
+        <div class="hero-frame" aria-hidden="true"></div>
+      </section>
+
+      <section class="console" id="console" aria-label="召唤操作台">
+        <div class="console-head">
+          <div class="six-heading">
+            <span class="six-icon"><svg><use href="#i-spark"/></svg></span>
+            <h2>本期六星</h2>
+            <span class="six-sub">UP LEGENDS · 等概率出现</span>
+            <span class="six-count" id="sixCount">3 位</span>
+          </div>
+          <div class="console-status">
+            <span class="dev-active-chip" id="devActiveChip" hidden></span>
+            <span class="pull-count-chip"><small>本次召唤</small><strong id="pullCountLabel">十连 · 10 抽</strong></span>
+          </div>
+        </div>
+
+        <div class="six-strip" id="sixStrip" aria-label="当前卡池六星卡列表"></div>
+
+        <div class="lever-area" id="leverArea">
+          <div class="lever-track" id="leverTrack" aria-hidden="true">
+            <div class="lever-track-fill" id="leverFill"></div>
+            <div class="lever-track-grid"></div>
+            <div class="lever-track-flare"></div>
+          </div>
+          <div class="lever-endcap left" aria-hidden="true"></div>
+          <div class="lever-endcap right" aria-hidden="true"><svg><use href="#i-chevrons"/></svg></div>
+          <button class="lever-handle" id="leverHandle" type="button" role="slider" aria-label="召唤拉杆：按住向右拖动以启动抽卡" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="未拉动">
+            <span class="handle-grip" aria-hidden="true"></span>
+            <span class="handle-emblem" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+            <span class="handle-label" id="handleLabel">拉动</span>
+            <span class="handle-grip" aria-hidden="true"></span>
+            <span class="handle-shine" aria-hidden="true"></span>
+          </button>
+          <div class="lever-captions">
+            <span class="lever-caption-left"><svg><use href="#i-drag"/></svg>按住拉杆 · 向右拖动</span>
+            <span class="lever-caption-right" id="leverHint">拉至右侧终点 · 启动契约</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="pool-nav" aria-label="卡池选择">
+      <div class="pool-nav-inner" id="poolNav" role="tablist" aria-label="四个契约卡池"></div>
+    </nav>
+  </div>
+
+  <div class="reveal" id="reveal" data-mode="rarity" hidden aria-hidden="true">
+    <div class="reveal-bg" aria-hidden="true">
+      <div class="reveal-rays"></div>
+      <div class="reveal-halo"></div>
+      <div class="reveal-embers" id="revealEmbers"></div>
+      <div class="reveal-vignette"></div>
+    </div>
+    <div class="reveal-flash" id="revealFlash" aria-hidden="true"></div>
+
+    <header class="reveal-top">
+      <div class="reveal-context">
+        <span class="reveal-mark"><svg><use href="#i-spark"/></svg></span>
+        <div class="reveal-context-copy">
+          <p class="reveal-kicker"><span id="revealKicker">契约揭示</span> · <span id="revealPoolName">余烬王座</span></p>
+          <p class="reveal-step" id="revealStep">第 1 / 10 抽</p>
+        </div>
+      </div>
+      <div class="reveal-progress" id="revealProgress" aria-hidden="true"></div>
+      <div class="reveal-actions">
+        <button class="reveal-btn" id="showAllBtn" type="button">
+          <svg><use href="#i-grid"/></svg>
+          <span>显示全部</span>
+        </button>
+        <button class="reveal-btn reveal-btn-back" id="resultBackBtn" type="button" hidden>
+          <span>返回卡池</span>
+          <svg><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="reveal-stage" id="revealStage">
+      <section class="rarity-phase" id="rarityPhase" aria-live="polite"></section>
+      <section class="cinematic-phase" id="cinematicPhase" aria-live="polite"></section>
+      <section class="card-phase" id="cardPhase" aria-live="polite"></section>
+      <section class="results-phase" id="resultsPhase" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="devModal" hidden>
+    <aside class="dev-panel" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+      <header class="dev-head">
+        <div>
+          <p class="dev-kicker">DEV CONSOLE · 内部工具</p>
+          <h2 id="devTitle">开发人员菜单</h2>
+        </div>
+        <button class="icon-btn" id="devCloseBtn" type="button" aria-label="关闭开发人员菜单">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </header>
+
+      <div class="dev-body">
+        <section class="dev-section">
+          <div class="dev-row-head">
+            <h3>当前卡池</h3>
+            <span class="dev-tag">POOL <span id="devPoolIndex">01</span> / 04</span>
+          </div>
+          <div class="dev-pool-card">
+            <span class="dev-pool-num" id="devPoolNum">01</span>
+            <div class="dev-pool-copy">
+              <strong id="devPoolName">余烬王座</strong>
+              <small id="devPoolEn">EMBER THRONE</small>
+            </div>
+            <span class="dev-pool-badge">当前</span>
+          </div>
+        </section>
+
+        <section class="dev-section">
+          <div class="dev-row-head">
+            <h3>自定义连抽次数</h3>
+            <span class="dev-hint">可设置 1 – 50 抽</span>
+          </div>
+          <div class="count-stepper">
+            <button class="step-btn" id="countMinus" type="button" aria-label="减少连抽次数">−</button>
+            <label class="count-field">
+              <input id="countInput" type="number" inputmode="numeric" min="1" max="50" step="1" value="10" aria-label="连抽次数">
+              <span>抽</span>
+            </label>
+            <button class="step-btn" id="countPlus" type="button" aria-label="增加连抽次数">＋</button>
+          </div>
+          <div class="preset-row" id="countPresets" aria-label="连抽次数快捷选项">
+            <button type="button" data-count="1">1 抽</button>
+            <button type="button" data-count="5">5 抽</button>
+            <button type="button" data-count="10">10 抽</button>
+            <button type="button" data-count="20">20 抽</button>
+            <button type="button" data-count="50">50 抽</button>
+          </div>
+        </section>
+
+        <section class="dev-section">
+          <div class="dev-row-head">
+            <h3>本次必出卡牌</h3>
+            <span class="dev-hint">触发后自动清除</span>
+          </div>
+          <div class="select-shell">
+            <select id="guaranteeSelect" aria-label="选择本次必出的卡牌"></select>
+            <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+          </div>
+          <div class="guarantee-preview" id="guaranteePreview"></div>
+          <p class="dev-note">指定卡牌将固定作为本次召唤的<strong>最后一张</strong>出现，其余位置仍按基础概率抽取；本次召唤启动后该指定会自动清除。</p>
+        </section>
+
+        <section class="dev-section">
+          <div class="dev-row-head">
+            <h3>基础概率</h3>
+            <span class="dev-hint">每次抽取独立判定</span>
+          </div>
+          <div class="dev-rate-list">
+            <div class="dev-rate-row" style="--c:#ff5b2c;--w:2.4%">
+              <span class="dev-rate-name"><i></i>六星</span>
+              <span class="dev-rate-bar"><b></b></span>
+              <strong>2.4%</strong>
+            </div>
+            <div class="dev-rate-row" style="--c:#ffd166;--w:10%">
+              <span class="dev-rate-name"><i></i>五星</span>
+              <span class="dev-rate-bar"><b></b></span>
+              <strong>10%</strong>
+            </div>
+            <div class="dev-rate-row" style="--c:#b27dff;--w:87.6%">
+              <span class="dev-rate-name"><i></i>四星</span>
+              <span class="dev-rate-bar"><b></b></span>
+              <strong>87.6%</strong>
+            </div>
+          </div>
+          <p class="dev-note">合计 100%。六星、五星、四星的主题色分别为烬火橙红、鎏金、星辉紫；拉杆槽光将显示本次召唤中最稀有卡牌的主题色。</p>
+        </section>
+      </div>
+
+      <footer class="dev-foot">
+        <button class="btn-ghost" id="devResetBtn" type="button">恢复默认</button>
+        <button class="btn-primary" id="devDoneBtn" type="button">完成</button>
+      </footer>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
