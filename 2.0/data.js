@@ -388,13 +388,13 @@ const CARD_BY_ID = Object.fromEntries(CARDS.map((card) => [card.id, card]));
 
 const POOLS = [
   {
-    id: 'ember',
+    id: 'things',
     index: '01',
-    name: '余烬王座',
-    en: 'EMBER THRONE',
+    name: '极品事物',
+    en: 'JiPin Things',
     episode: 'EPISODE 01',
-    tagline: '王座已冷，余火仍在等它的主人。',
-    desc: '黑曜石王庭沉入灰烬，不灭的火焰仍记得昔日的誓言。三位六星契约者在此回应召唤。',
+    tagline: '极品的东西、行为汇聚于此。',
+    desc: '极品火焰永不灭！',
     featured: 'astraea',
     accent: '#ff7b36',
     accentRgb: '255,123,54',

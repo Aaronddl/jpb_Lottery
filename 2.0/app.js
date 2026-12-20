@@ -1389,17 +1389,24 @@
         }
         return;
       }
-      if (!state.revealOpen) return;
+      if (!state.revealOpen) {
+        if (event.key === 'Escape' && state.charging) {
+          event.preventDefault();
+          resetLever();
+        }
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeReveal();
+        return;
+      }
 
       const target = event.target;
       const tag = target && target.tagName ? target.tagName.toLowerCase() : '';
       const interactive = tag === 'button' || tag === 'a' || tag === 'input' || tag === 'select' || tag === 'textarea';
 
       if (interactive) {
-        if (event.key === 'Escape' && state.mode === 'results') {
-          event.preventDefault();
-          closeReveal();
-        }
         return;
       }
 
@@ -1419,7 +1426,7 @@
     renderPoolNav();
     bindEvents();
     applyCount(DEFAULT_COUNT);
-    loadPool('ember', { animate: true, announce: false, clearGuarantee: true });
+    loadPool(POOLS[0].id, { animate: true, announce: false, clearGuarantee: true });
     resetLever();
 
     POOLS.forEach((pool) => {
