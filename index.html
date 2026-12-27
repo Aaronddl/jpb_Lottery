@@ -1323,7 +1323,6 @@ body{
   <nav class="pool-nav" id="poolNav" aria-label="选择卡池">
     <button class="pool-nav-btn active" type="button" data-pool="featured" aria-pressed="true">核心卡池-极品事物</button>
     <button class="pool-nav-btn" type="button" data-pool="permanent" aria-pressed="false">特别卡池-极品事件</button>
-    <button class="pool-nav-btn" type="button" data-pool="classic" aria-pressed="false">原初卡池-经典回归</button>
     <button class="pool-nav-btn" type="button" data-pool="sayings" aria-pressed="false">唐话卡池-谁能绷住？</button>
   </nav>
 
@@ -1856,9 +1855,10 @@ const POOLS = {
         {name:'土豆', sigil:'🥔', tag:'人物'}
       ],
       5:[
-        {name:'口哥', sigil:'口', tag:'人物'},
+        {name:'口哥', sigil:'□', tag:'人物'},
         {name:'我不来但可以打', sigil:'🏸', tag:'唐话'},
         {name:'哨位', sigil:'𓃟', tag:'人物'},
+        {name:'蛋小黄', sigil:'🥚', tag:'人物'},
         {name:'报菜名', sigil:'📜', tag:'行为'},
         {name:'上海三打一', sigil:'♠️', tag:'行为'}
       ],
@@ -1899,36 +1899,12 @@ const POOLS = {
         {name:'威胁YYH破绷', sigil:'☼', tag:'事件'},
         {name:'***第二次事变', sigil:'🌽', tag:'事件'},
         {name:'口哥窜稀', sigil:'💩', tag:'事件'},
+        {name:'开水壶第二次事变', sigil:'♨️', tag:'事件'},
         {name:'ZZL极品行为模仿秀', sigil:'🎭', tag:'事件'}
       ]
     }
   },
-  classic:{
-    name:'原初卡池-经典回归',
-    color:'green',
-    cards:{
-      4:[
-        {name:'太阳', sigil:'☀️', tag:'人物'},
-        {name:'狗', sigil:'🐶', tag:'人物'},
-        {name:'乐邦占士', sigil:'🏀', tag:'人物'},
-        {name:'月亮', sigil:'🌙', tag:'人物'}
-      ],
-      5:[
-        {name:'丁军华', sigil:'👩‍🏫', tag:'人物'},
-        {name:'周智立', sigil:'立', tag:'人物'},
-        {name:'贝塔', sigil:'β', tag:'人物'},
-        {name:'苍蝇', sigil:'🪰', tag:'人物'}
-      ],
-      6:[
-        {name:'骥骥', sigil:'🐔', tag:'人物'},
-        {name:'***', sigil:'🌽', tag:'人物'},
-        {name:'口哥', sigil:'口', tag:'人物'},
-        {name:'赵子希', sigil:'👓', tag:'人物'},
-        {name:'过期榨菜哥', sigil:'🥫', tag:'人物'},
-        {name:'李柏航', sigil:'🧒', tag:'人物'}
-      ]
-    }
-  },
+
   sayings:{
     name:'唐话卡池-谁能绷住？',
     color:'yellow',
@@ -1938,6 +1914,7 @@ const POOLS = {
         {name:'敲磊哥', sigil:'🧍‍♂️', tag:'LBY'},
         {name:'我跟你商量个事啊', sigil:'🗒', tag:'LBY'},
         {name:'我心爱的钻石币', sigil:'💎', tag:'ZZL'},
+        {name:'你神经病啊', sigil:'🏥', tag:'ZZL'},
         {name:'酸红碱蓝', sigil:'🧪', tag:'ZZL'}
       ],
       5:[
